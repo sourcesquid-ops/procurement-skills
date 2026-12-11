@@ -29,6 +29,10 @@ Use this format for skill exports:
 
 `skill-XX-short-name.zip`
 
+The `short-name` part **must equal the `name` field** in the archive's
+`SKILL.md` frontmatter. Other skills reference each other by that name, and
+the linter enforces the match.
+
 Examples:
 
 - `skill-02-rfq-drafting.zip`

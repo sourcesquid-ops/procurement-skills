@@ -1,0 +1,18 @@
+name: skills-lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate skill packages
+        # ошибки блокируют сборку; предупреждения (мягкий лимит строк) — в лог
+        run: python tools/lint_skills.py
