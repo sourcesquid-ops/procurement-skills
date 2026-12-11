@@ -26,13 +26,13 @@ Current skills include things like:
 - Customs documentation helpers  
 - New‑product introduction workflows  
 
-All skills were designed and iterated with Claude itself, then exported from Claude as `.zip` projects.
+All skills were designed and iterated with Claude itself, then packaged as `.zip` archives in Agent Skills format.
 
 ## How the skills are structured
 
 Each skill is:
 
-- A **Claude project export** (`skill-XX-*.zip`) that you can import directly into Claude.  
+- A **Claude skill archive** (`skill-XX-*.zip`) that you can import directly into Claude: `SKILL.md` plus the `references/` files the skill needs.  
 - Focused on a **specific procurement / SCM task** (e.g. RFQ drafting, HS lookup, freight costing).  
 - Built around real‑world workflows used by practitioners.
 
@@ -44,6 +44,19 @@ Inside each project, you’ll typically find:
 - Guardrails for safety, compliance, and data handling
 
 This means you’re not just copying a prompt – you’re loading a complete Claude configuration that already “knows” how to behave in that scenario.
+
+## What's inside an archive
+
+- `SKILL.md` — the instructions for that task, with YAML frontmatter (`name`,
+  `description`, `license`, `metadata`).
+- `references/` — detail that is loaded only when the task needs it, so the main
+  file stays within a reviewable size.
+- A **data-currency note** where numbers can go stale: freight benchmarks, labour
+  rates, duty rates, regulatory dates. The revision is recorded in
+  `metadata.data_revision`; treat those figures as a baseline, not as live data.
+- A **professional-advice disclaimer** in skills that produce contracts, purchase
+  orders, customs paperwork or compliance statements: output is a draft for a
+  specialist to review.
 
 ## Who is it for?
 
